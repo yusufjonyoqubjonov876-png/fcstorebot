@@ -253,7 +253,6 @@ function previewReceipt(event) {
     }
 }
 
-// To'lovni yuborish
 function submitTopup() {
     const amount = document.getElementById('topup-amount').value;
     
@@ -262,23 +261,20 @@ function submitTopup() {
         return;
     }
 
-    // Chekni tekshirish shart emas, chunki base64 Telegram'ga sig'maydi
-    // if (!receiptBase64) {
-    //     alert("Iltimos, to'lov chekini yuklang!");
-    //     return;
-    // }
-
-    // Xabar chiqarish
-    alert("✅ To'lov so'rovingiz adminga yuborildi!\nAdmin tez orada tasdiqlaydi.");
-
-    // Agar Telegram ichida bo'lsa, botga ma'lumot yuborish
     if (window.Telegram.WebApp) {
         const topupData = {
             action: "topup_request",
             amount: amount,
-            user_id: document.getElementById('my-unique-id').innerText
+            user_id: document.getElementById("my-unique-id").innerText
         };
+        
         tg.sendData(JSON.stringify(topupData));
-        tg.close();
+        
+        // Xabar chiqarish (tg.sendData WebApp'ni yopadi)
+        setTimeout(() => {
+            tg.close();
+        }, 500);
+    } else {
+        alert("Bu funksiya faqat Telegramda ishlaydi!");
     }
 }
